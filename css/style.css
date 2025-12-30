@@ -1,0 +1,381 @@
+/* -------------------------------------- */
+/* GLOBAL RESET */
+/* -------------------------------------- */
+* {
+    /* Use inherit for box-sizing if you want to allow global control */
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif; /* Recommended: Define a default font */
+    line-height: 1.6;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    /* Smooth transition for hover effects */
+    transition: color 0.3s ease;
+}
+
+/* -------------------------------------- */
+/* GLOBAL TEXT STYLES */
+/* -------------------------------------- */
+h2 {
+    color: #2a74ff; /* Style h2 elements for better visual hierarchy */
+}
+
+.section-title {
+    font-size: 32px; /* Increased for impact */
+    text-align: center;
+    margin-bottom: 10px;
+    color: #2a74ff;
+}
+
+/* This targets the paragraph below the title */
+.destinations p,
+.values p,
+.resort-reservation p {
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 30px;
+    color: #666;
+}
+
+/* -------------------------------------- */
+/* NAVBAR */
+/* -------------------------------------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 25px;
+    background-color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); /* Slightly stronger shadow */
+    position: sticky; /* Keep navbar visible on scroll */
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 30px; /* Increased gap */
+    font-weight: 600;
+}
+
+.navbar-links a:hover {
+    color: #2a74ff;
+}
+
+/* -------------------------------------- */
+/* HERO SECTION */
+/* -------------------------------------- */
+.hero {
+    height: 60vh; /* Use viewport height for better responsiveness */
+    display: flex; /* Use flexbox to center content vertically */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), /* Darker overlay for text readability */
+        url("../images/coorg.jpg");
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    color: white;
+    padding: 20px; /* Added padding to prevent content from touching edges */
+}
+
+.hero-title {
+    font-size: clamp(35px, 5vw, 60px); /* Use clamp for fluid typography */
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+.hero-lead {
+    font-size: clamp(16px, 2.5vw, 22px);
+    margin-bottom: 20px;
+    max-width: 800px;
+}
+
+/* -------------------------------------- */
+/* ABOUT US (Corrected class name) */
+/* -------------------------------------- */
+.about {
+    padding: 50px 35px; /* Consistent padding */
+}
+
+.about-layout {
+    display: grid;
+    /* Changed to 3fr 2fr for a more balanced look on larger screens */
+    grid-template-columns: 3fr 2fr;
+    gap: 50px;
+    max-width: 1200px; /* Max width for readability */
+    margin: 0 auto;
+    align-items: center;
+}
+
+.about-img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.about .text p {
+    line-height: 1.7;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+/* -------------------------------------- */
+/* VALUES SECTION (Corrected class name and grid) */
+/* -------------------------------------- */
+.values {
+    background: #f0f8ff; /* Lighter background for contrast */
+    padding: 50px 35px;
+    text-align: center;
+}
+
+/* Changed from flex to grid for better responsiveness and consistency */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.value-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px); /* Hover effect */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.value-card h3 {
+    color: #2a74ff;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+/* -------------------------------------- */
+/* DESTINATIONS (Corrected class name) */
+/* -------------------------------------- */
+.destinations {
+    padding: 50px 35px;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Adaptive grid */
+    gap: 25px;
+    margin-top: 30px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Target the anchor tag now wrapping the grid item */
+.grid-item {
+    text-align: center;
+    border-radius: 12px;
+    overflow: hidden;
+    display: block; /* Make the anchor tag block level */
+    color: #333;
+    transition: transform 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.grid-item img {
+    width: 100%;
+    height: 220px; /* Slightly taller images */
+    object-fit: cover;
+    /* Removed the border from image, use the container shadow instead */
+    border-radius: 12px 12px 0 0; 
+    margin-bottom: 0;
+}
+
+.grid-item h3 {
+    padding: 15px 10px;
+    font-size: 18px;
+    background-color: #fafafa;
+    border: 1px solid #eee;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    margin-top: -4px; /* Fix small gap between image and text */
+}
+
+/* -------------------------------------- */
+/* RESORTS SECTION (Corrected class name) */
+/* -------------------------------------- */
+.resort-reservation {
+    padding: 50px 35px;
+    text-align: center;
+    background-color: #f7f7f7;
+}
+
+/* Custom styling for the resort images in this section */
+.resort-reservation .destination-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+.resort-reservation .grid-item img {
+    height: 300px;
+}
+
+/* -------------------------------------- */
+/* CONTACT FORM */
+/* -------------------------------------- */
+.contact {
+    background: #c0d6ff;
+    padding: 50px 35px;
+}
+
+.contact h2 {
+    margin-bottom: 30px;
+}
+
+.contact-card {
+    max-width: 600px; /* Slightly narrower for form focus */
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    margin: 0px auto; /* Centers the card */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.form-item {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px; /* Slightly rounder corners */
+    transition: border-color 0.3s;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #2a74ff;
+    outline: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* Targeting the new class name */
+.btn-primary {
+    background: #2a74ff;
+    color: white;
+    padding: 14px;
+    width: 100%;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.btn-primary:hover {
+    background: #1e58c9;
+    transform: translateY(-1px);
+}
+
+/* -------------------------------------- */
+/* FOOTER */
+/* -------------------------------------- */
+footer {
+    background: #222; /* Darker footer */
+    color: #ddd;
+    padding: 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* -------------------------------------- */
+/* RESPONSIVE DESIGN */
+/* -------------------------------------- */
+@media (max-width: 1000px) {
+    /* For tablets and medium screens */
+    .about-layout {
+        /* Stack the text and image */
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .hero {
+        height: 50vh;
+    }
+}
+
+@media (max-width: 768px) {
+    /* General Mobile/Smaller Tablet adjustments */
+    .navbar {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+    .navbar-links {
+        margin-top: 10px;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .values-grid {
+        /* Ensures cards stack vertically below this width */
+        grid-template-columns: 1fr;
+    }
+    .destination-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+    .contact-card {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Small Phone adjustments */
+    .hero-title {
+        font-size: 30px;
+    }
+    .section-title {
+        font-size: 26px;
+    }
+    .about, .values, .destinations, .contact, .resort-reservation {
+        padding: 30px 15px;
+    }
+    .destination-grid, .resort-reservation .destination-grid {
+        /* Ensures full-width stacking on very small screens */
+        grid-template-columns: 1fr;
+    }
+}
